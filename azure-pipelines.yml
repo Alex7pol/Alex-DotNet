@@ -21,9 +21,9 @@ steps:
   inputs:
     coverity_url: $(COVERITY_URL)
     coverity_user: $(COV_USER)
-    coverity_passphrase: $(COVERITY_PASSPHRASE)
-    coverity_policy_view: $(COVERITY_VIEW)
-    coverity_prcomment_enabled: true
+    COVERITY_PASSWORD: $(COVERITY_PASSPHRASE)
+    coverity_prcomment_enabled: false
+    coverity_local: true
     azure_token: $(System.AccessToken)
     include_diagnostics: false
     mark_build_status: 'SucceededWithIssues'
