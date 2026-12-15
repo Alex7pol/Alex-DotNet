@@ -13,3 +13,23 @@ steps:
 - script: dotnet.exe build
   displayName: 'Build project'
   
+- task: BlackDuckSecurityScan@2
+    displayName: "Coverity Scan"
+    inputs:
+      coverity_url: $(COVERITY_URL)
+      coverity_user: $(COV_USER)
+      coverity_passphrase: $(COVERITY_PASSPHRASE)
+      coverity_policy_view: $(COVERITY_VIEW)
+      coverity_prcomment_enabled: true
+      ## Use the parameter below to add comments for issues filtered 
+      ## by impact. Default is High if unset
+      ## NOTE: Issues matching coverity_policy_view are ignored if set
+      # coverity_prcomment_impacts: 'High,Medium,Low,Audit'
+      ## Uncomment build and clean commands and modify as appropriate, if using compiled language
+      # coverity_build_command: mvn -B -DskipTests package
+      # coverity_clean_command: mvn -B clean
+      ## Perform local analysis with full toolkit
+      # coverity_local: true
+      azure_token: $(System.AccessToken)
+      include_diagnostics: false
+      mark_build_status: "SucceededWithIssues"
