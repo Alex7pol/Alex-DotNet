@@ -22,6 +22,7 @@ steps:
     coverity_url: $(COVERITY_URL)
     coverity_user: $(COV_USER)
     COVERITY_PASSWORD: $(COVERITY_PASSPHRASE)
+    COVERITY_STREAM_NAME: 'Alex-DotNet-main'
     coverity_prcomment_enabled: false
     coverity_local: true
     azure_token: $(System.AccessToken)
